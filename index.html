@@ -78,7 +78,7 @@
       <div class="section-kicker reveal"><span>03 — MAKE YOUR NEXT MOVE</span><span>ARTISTS & FUTURE TEAMMATES</span></div>
       <div class="apply-layout">
         <div class="apply-copy reveal"><p class="eyebrow">YOUR MUSIC. YOUR TALENT. YOUR NEXT STEP.</p><h2>Let's make<br>something <span>move.</span></h2><p>Want to promote your music with us? Interested in helping build the team? Tell us who you are and what you'd like to make happen. Every good partnership starts with a conversation.</p><div class="apply-note"><span class="status-dot"></span><span>Independent artists and creative collaborators are welcome.</span></div></div>
-        <form class="application-form reveal" id="application-form" method="post" target="_blank">
+        <form class="application-form reveal" id="application-form" method="post" target="application-response-frame">
           <label for="application-type">I’m reaching out about</label>
           <select id="application-type" name="applicationType" required><option value="release">Promoting a music release</option><option value="team">Joining the Kareika Tweet team</option><option value="other">Another creative idea</option></select>
           <div class="field-row"><div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div></div>
@@ -90,6 +90,7 @@
           <button class="button button-primary form-submit" type="submit" disabled>Applications opening soon <span aria-hidden="true">↗</span></button>
           <p class="form-note" id="form-note" aria-live="polite">Applications are not being sent yet. The form will open once the private inbox is connected.</p>
         </form>
+        <iframe class="application-response-frame" name="application-response-frame" title="Application response" hidden></iframe>
       </div>
     </section>
 
