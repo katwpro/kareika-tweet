@@ -218,5 +218,10 @@ function safeSheetText_(value) {
 function responsePage_(title, message, isError) {
   const accent = isError ? '#d9a441' : '#f1d34d';
   const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title + '</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#090909;color:#f7f7f4;font:16px/1.7 Arial,sans-serif}.card{width:min(520px,calc(100% - 48px));padding:36px;border:1px solid #333;background:#111}p{color:#bbb}a{color:' + accent + ';text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase}</style></head><body><main class="card"><p style="color:' + accent + ';font-size:11px;letter-spacing:.16em;text-transform:uppercase">KAREIKA TWEET</p><h1>' + title + '</h1><p>' + message + '</p><a href="https://katwpro.github.io/kareika-tweet/">Return to Kareika Tweet ↗</a></main></body></html>';
-  return HtmlService.createHtmlOutput(html).setTitle(title);
+  const result = HtmlService.createHtmlOutput(
+    html + '<script>window.parent.postMessage({type:"kareika-application-result",ok:' + String(!isError) + '},"*");</script>'
+  )
+    .setTitle(title)
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  return result;
 }
