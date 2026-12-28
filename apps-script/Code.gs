@@ -70,6 +70,9 @@ function doPost(event) {
   if (parameters.company) {
     return responsePage_('Thank you', 'Your application has been received.', false);
   }
+  if (hasOversizedFields_(parameters)) {
+    return responsePage_('Some details are too long', 'Shorten the highlighted details and submit your application again.', true);
+  }
 
   const application = {
     name: readParameter_(parameters, 'name', 100),
@@ -89,7 +92,7 @@ function doPost(event) {
   if (!['release', 'team', 'other'].includes(application.type)) {
     return responsePage_('Please check your application', 'Select one of the available inquiry types and try again.', true);
   }
-  if (application.link && !/^https:\/\//i.test(application.link) && !/^http:\/\//i.test(application.link)) {
+  if (application.link && !/^https?:\/\//i.test(application.link)) {
     return responsePage_('Please check your link', 'Use a full link starting with http:// or https://.', true);
   }
 
@@ -189,12 +192,23 @@ function sendDecisionEmail(event) {
   }
 }
 
+function hasOversizedFields_(parameters) {
+  const limits = {
+    name: 100,
+    email: 254,
+    applicationType: 30,
+    project: 120,
+    links: 500,
+    message: 2000
+  };
+  return Object.keys(limits).some((name) =>
+    typeof parameters[name] === 'string' && parameters[name].length > limits[name]
+  );
+}
+
 function readParameter_(parameters, name, maxLength) {
   const value = typeof parameters[name] === 'string' ? parameters[name].trim() : '';
-  if (value.length > maxLength) {
-    return '';
-  }
-  return value;
+  return value.length > maxLength ? '' : value;
 }
 
 function safeSheetText_(value) {
