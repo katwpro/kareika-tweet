@@ -34,7 +34,7 @@ function createApplicationsInbox() {
   const properties = PropertiesService.getScriptProperties();
   properties.setProperty('APPLICATIONS_SPREADSHEET_ID', spreadsheet.getId());
   properties.setProperty('APPLICATIONS_OWNER_EMAIL', ownerEmail);
-  GmailApp.getRemainingDailyQuota();
+  MailApp.getRemainingDailyQuota();
 
   ScriptApp.getProjectTriggers()
     .filter((trigger) => trigger.getHandlerFunction() === 'sendDecisionEmail')
