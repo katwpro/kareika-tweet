@@ -48,7 +48,7 @@ function setupApplications() {
   const properties = PropertiesService.getScriptProperties();
   properties.setProperty('APPLICATIONS_SPREADSHEET_ID', spreadsheet.getId());
   properties.setProperty('APPLICATIONS_OWNER_EMAIL', ownerEmail);
-  GmailApp.getRemainingDailyQuota();
+  MailApp.getRemainingDailyQuota();
 
   ScriptApp.getProjectTriggers()
     .filter((trigger) => trigger.getHandlerFunction() === 'sendDecisionEmail')
@@ -139,7 +139,7 @@ function doPost(event) {
   }
 
   try {
-    GmailApp.sendEmail(
+    MailApp.sendEmail(
       ownerEmail,
       'New Kareika Tweet application',
       'A new ' + application.type + ' application has arrived from ' + application.name + '.\n\nReview it in the private Applications Google Sheet and set its Status to Approved or Declined to send a reply.'
@@ -187,7 +187,7 @@ function sendDecisionEmail(event) {
       ? 'Hi ' + name + ',\n\nThanks for reaching out to Kareika Tweet about ' + inquiryType + ' for ' + project + '. We would love to talk about the next steps. Reply to this email and we will take it from here.\n\nKeep your voice. Make it matter.\nKareika Tweet'
       : 'Hi ' + name + ',\n\nThank you for sharing ' + project + ' with Kareika Tweet. After reviewing your ' + inquiryType + ' application, we are unable to move forward with it right now. We appreciate you reaching out and wish you the best with your music.\n\nKareika Tweet';
 
-    GmailApp.sendEmail(email, subject, body);
+    MailApp.sendEmail(email, subject, body);
     sentAtCell.setValue(new Date());
   }
 }
