@@ -1,6 +1,6 @@
 # Kareika Tweet
 
-A dark, space-inspired landing page for Kareika Tweet — an independent music service, label, and artist promotion project. All public-facing copy and interface text are in English; the structure is ready for additional languages later.
+A dark, space-inspired landing page for Kareika Tweet — an independent music service, label, and artist promotion project. The brand takes its cue from the canary: a bright, distinctive voice that carries. All public-facing copy and interface text are in English; the structure is ready for additional languages later.
 
 ## Website
 
