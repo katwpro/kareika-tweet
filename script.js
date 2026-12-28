@@ -15,6 +15,14 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 const applicationForm = document.querySelector('#application-form');
 const applicationButton = applicationForm.querySelector('.form-submit');
 const formNote = document.querySelector('#form-note');
+let applicationEndpointReady = false;
+
+applicationForm.addEventListener('submit', (event) => {
+  if (!applicationEndpointReady) {
+    event.preventDefault();
+    formNote.textContent = 'Applications are not being sent yet. The form will open once the private inbox is connected.';
+  }
+});
 
 try {
   const endpoint = new URL(APPLICATIONS_FORM_URL);
@@ -24,6 +32,7 @@ try {
 
   if (isAppsScriptEndpoint) {
     applicationForm.action = endpoint.href;
+    applicationEndpointReady = true;
     applicationButton.disabled = false;
     applicationButton.innerHTML = 'Send your application <span aria-hidden="true">↗</span>';
     formNote.textContent = 'Your details will be sent securely to the Kareika Tweet review team. You will see a confirmation after submitting.';
