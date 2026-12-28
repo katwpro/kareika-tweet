@@ -77,15 +77,17 @@
       <div class="section-kicker reveal"><span>03 — MAKE YOUR NEXT MOVE</span><span>ARTISTS & FUTURE TEAMMATES</span></div>
       <div class="apply-layout">
         <div class="apply-copy reveal"><p class="eyebrow">YOUR MUSIC. YOUR TALENT. YOUR NEXT STEP.</p><h2>Let's make<br>something <span>move.</span></h2><p>Want to promote your music with us? Interested in helping build the team? Tell us who you are and what you'd like to make happen. Every good partnership starts with a conversation.</p><div class="apply-note"><span class="status-dot"></span><span>Independent artists and creative collaborators are welcome.</span></div></div>
-        <form class="application-form reveal" id="application-form">
+        <form class="application-form reveal" id="application-form" method="post" target="_blank">
           <label for="application-type">I’m reaching out about</label>
           <select id="application-type" name="applicationType" required><option value="release">Promoting a music release</option><option value="team">Joining the Kareika Tweet team</option><option value="other">Another creative idea</option></select>
           <div class="field-row"><div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div></div>
           <div class="field"><label for="project">Artist / project / role</label><input id="project" name="project" required maxlength="120" placeholder="What should we call it?"></div>
           <div class="field"><label for="links">Music or portfolio link</label><input id="links" name="links" type="url" maxlength="500" placeholder="https://"></div>
           <div class="field"><label for="message">Tell us a little more</label><textarea id="message" name="message" required maxlength="2000" rows="4" placeholder="Your music, your skills, or the idea on your mind…"></textarea></div>
+          <div class="form-trap" aria-hidden="true"><label for="company">Leave this field empty</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
+          <label class="consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to be contacted by Kareika Tweet about this application.</span></label>
           <button class="button button-primary form-submit" type="submit" disabled>Applications opening soon <span aria-hidden="true">↗</span></button>
-          <p class="form-note" id="form-note" aria-live="polite">The application inbox is being set up. Your details will not be sent until the form is connected.</p>
+          <p class="form-note" id="form-note" aria-live="polite">Applications are not being sent yet. The form will open once the private inbox is connected.</p>
         </form>
       </div>
     </section>
