@@ -16,7 +16,7 @@ The application form is disabled until the private inbox is connected. It does n
 
 1. Sign in to **katwpro@gmail.com**, then open [script.google.com/home/start](https://script.google.com/home/start) and create a new Apps Script project.
 2. In the editor, replace `Code.gs` with [`apps-script/Code.gs`](apps-script/Code.gs). Add a second script file using **+ → Script**, name it `StandaloneSetup`, and paste in [`apps-script/StandaloneSetup.gs`](apps-script/StandaloneSetup.gs). Save the project.
-3. Select `createApplicationsInbox` in the function list and click **Run**. Review and allow the requested Google Sheets and Gmail access. The run log will show a link to the private spreadsheet it created; keep that spreadsheet private.
+3. Select `createApplicationsInbox` in the function list and click **Run**. Review and allow the requested Google Sheets and permission to send email. The run log will show a link to the private spreadsheet it created; keep that spreadsheet private.
 4. Choose **Deploy → New deployment → Web app**. Set **Execute as** to your account and **Who has access** to **Anyone**, then deploy and copy the URL ending in `/exec`.
 5. Send that `/exec` URL to the site maintainer so it can be connected in `script.js`. Until the endpoint is added and the site is redeployed, the application form stays disabled.
 6. Review new rows in the private Google Sheet. Change **Status** from `Pending` to `Approved` or `Declined` to email the applicant.
