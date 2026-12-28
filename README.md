@@ -12,7 +12,7 @@ A GitHub Actions workflow deploys changes pushed to `main`. GitHub Pages is bein
 
 ## Application inbox setup
 
-The application form is connected to a private Google Sheets inbox. It does not collect or transmit personal information while disabled. The Apps Script source in `apps-script/` stores submissions in a private Google Sheet, notifies the sheet owner, and sends an email when a reviewer changes a row's Status to `Approved` or `Declined`.
+The application form is connected to a private Google Sheets inbox and shows submission confirmation on the page without opening a separate response tab. It does not collect or transmit personal information while disabled. The Apps Script source in `apps-script/` stores submissions in a private Google Sheet, notifies the sheet owner, and sends an email when a reviewer changes a row's Status to `Approved` or `Declined`.
 
 1. Sign in to **katwpro@gmail.com**, then open [script.google.com/home/start](https://script.google.com/home/start) and create a new Apps Script project.
 2. In the editor, replace `Code.gs` with [`apps-script/Code.gs`](apps-script/Code.gs). Add a second script file using **+ → Script**, name it `StandaloneSetup`, and paste in [`apps-script/StandaloneSetup.gs`](apps-script/StandaloneSetup.gs). Save the project.
