@@ -1,4 +1,4 @@
-const APPLICATIONS_FORM_URL = '';
+const APPLICATIONS_FORM_URL = 'https://script.google.com/macros/s/AKfycbzWfW7nOAtO8RPZOqu8GTfwk5RtwRA7tBaYPE4P5VlqAfXMaU5Pc7W_YS0p7UmiPPSmGw/exec';
 
 const revealObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach((entry) => {
